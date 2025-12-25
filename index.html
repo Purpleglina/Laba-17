@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Модельное агентство - Vue.js</title>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+<style>
+body { font-family: Arial; background: #f5f5f5; }
+.model-card { width: 200px; border: 2px solid #555; margin: 10px; padding: 10px; display: inline-block; cursor: pointer; }
+.active { border-color: red; }
+.model-card img { width: 100%; }
+</style>
+</head>
+<body>
+
+<div id="app">
+    <h2>Модельное агентство «Star Models»</h2>
+
+    <!-- Список моделей -->
+    <div class="model-card" 
+         v-for="model in models" 
+         :key="model.id" 
+         @click="selectModel(model)" 
+         :class="{active: selectedModel.id === model.id}">
+        <img :src="model.img" :alt="model.name">
+        <p>{{ model.name }}, {{ model.age }} лет</p>
+    </div>
+
+    <!-- Выбранная модель -->
+    <div v-if="selectedModel.id">
+        <h3>Вы выбрали: {{ selectedModel.name }}</h3>
+        <img :src="selectedModel.img" :alt="selectedModel.name" width="250">
+    </div>
+
+    <!-- Форма заявки -->
+    <h3>Оставить заявку</h3>
+    <form @submit.prevent="submitForm">
+        <input type="text" v-model="form.name" placeholder="Имя" required>
+        <input type="email" v-model="form.email" placeholder="Email" required>
+        <button type="submit">Отправить</button>
+    </form>
+</div>
+
+<script>
+new Vue({
+    el: '#app',
+    data: {
+        models: [
+            {id: 1, name: 'Анна', age: 18, img: 'model1.jpg'},
+            {id: 2, name: 'Мария', age: 20, img: 'model2.jpg'},
+            {id: 3, name: 'Екатерина', age: 22, img: 'model3.jpg'}
+        ],
+        selectedModel: {},
+        form: {name: '', email: ''}
+    },
+    methods: {
+        selectModel(model){
+            this.selectedModel = model;
+        },
+        submitForm(){
+            alert(`Заявка отправлена!\nИмя: ${this.form.name}\nEmail: ${this.form.email}`);
+            this.form.name = '';
+            this.form.email = '';
+        }
+    }
+});
+</script>
+
+</body>
+</html>
